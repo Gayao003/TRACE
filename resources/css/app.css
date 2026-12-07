@@ -1,0 +1,153 @@
+@import 'tailwindcss';
+
+@source '../js';
+
+@source not '../../src';
+@source not '../../storage';
+@source not '../../target';
+
+@theme {
+    --color-background: #f8fafc;
+    --color-surface: #ffffff;
+    --color-border: #e2e8f0;
+    --color-trace-blue: #0e4da4;
+    --color-trace-dark: #0a3573;
+    --color-trace-slate: #1e293b;
+    --color-trace-light: #eff6ff;
+    --color-primary: #0e4da4;
+    --color-primary-hover: #09397d;
+    --color-primary-light: #eff6ff;
+    --color-slate-850: #152033;
+    --color-slate-950: #0b1120;
+
+    --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, 'Consolas', monospace;
+
+    --shadow-subtle: 0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px 0 rgba(0, 0, 0, 0.03);
+    --shadow-card: 0 1px 3px 0 rgba(15, 23, 42, 0.06), 0 1px 2px -1px rgba(15, 23, 42, 0.06);
+}
+
+@layer base {
+    * {
+        border-color: var(--color-slate-200);
+    }
+    body {
+        background-color: var(--color-slate-50);
+        color: var(--color-slate-900);
+        font-feature-settings:
+            'rlig' 1,
+            'calt' 1;
+    }
+}
+
+/* Clean Custom Scrollbar for Light Enterprise UI */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+::-webkit-scrollbar-track {
+    background: #f1f5f9;
+}
+::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+/* Ambient Background Animations */
+@keyframes float-blob-1 {
+    0%,
+    100% {
+        transform: translate(0px, 0px) scale(1);
+    }
+    33% {
+        transform: translate(30px, -40px) scale(1.08);
+    }
+    66% {
+        transform: translate(-20px, 25px) scale(0.96);
+    }
+}
+
+@keyframes float-blob-2 {
+    0%,
+    100% {
+        transform: translate(0px, 0px) scale(1);
+    }
+    33% {
+        transform: translate(-35px, 30px) scale(1.05);
+    }
+    66% {
+        transform: translate(25px, -35px) scale(0.95);
+    }
+}
+
+@keyframes float-blob-3 {
+    0%,
+    100% {
+        transform: translate(0px, 0px) scale(1);
+    }
+    50% {
+        transform: translate(20px, 35px) scale(1.1);
+    }
+}
+
+@keyframes grid-drift {
+    0% {
+        background-position: 0 0;
+    }
+    100% {
+        background-position: 40px 40px;
+    }
+}
+
+.animate-blob-1 {
+    animation: float-blob-1 18s ease-in-out infinite;
+}
+
+.animate-blob-2 {
+    animation: float-blob-2 22s ease-in-out infinite;
+}
+
+.animate-blob-3 {
+    animation: float-blob-3 26s ease-in-out infinite;
+}
+
+.animate-grid-drift {
+    animation: grid-drift 30s linear infinite;
+}
+
+@media print {
+    body {
+        background-color: #ffffff !important;
+        color: #000000 !important;
+        font-size: 10pt;
+    }
+
+    .no-print,
+    nav,
+    aside,
+    header,
+    .sidebar,
+    .btn-print-action,
+    .toast-container {
+        display: none !important;
+    }
+
+    .print-sheet {
+        display: block !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        box-shadow: none !important;
+        border: none !important;
+        background: #ffffff !important;
+        color: #000000 !important;
+    }
+
+    @page {
+        size: letter landscape;
+        margin: 8mm;
+    }
+}
